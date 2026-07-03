@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ceed 現在地の共有 — なぜ目標に届かず、これからどう戦うか</title>
+<style>
+  :root{
+    --ink:#1f2421; --ink2:#5a615c; --ink3:#8a918c;
+    --surface:#fcfcfb; --card:#ffffff; --line:#e4e6e3;
+    --good:#0ca30c; --warn:#b97a00; --bad:#d03b3b;
+    --good-bg:#e9f6e9; --warn-bg:#fdf3dd; --bad-bg:#fbe9e9;
+    --accent:#2b5fad; --accent-bg:#eaf1fb;
+    --lab:#6b4fa3; --lab-bg:#f0ebf8;
+    --b2b:#1f6f5c; --b2b-bg:#e7f3ef;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--surface);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+    line-height:1.7;font-size:15px;padding:32px 16px 80px}
+  .wrap{max-width:1000px;margin:0 auto}
+  h1{font-size:25px;line-height:1.4;margin-bottom:4px}
+  .sub{color:var(--ink2);font-size:13px;margin-bottom:26px}
+  h2{font-size:19px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--accent)}
+  h3{font-size:15px;margin:14px 0 8px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:24px;margin-bottom:22px}
+  p{margin-bottom:10px}
+  .muted{color:var(--ink2)} .small{font-size:12.5px}
+  .big{background:var(--accent-bg);border:1px solid #c9d9f0;border-radius:10px;
+    padding:14px 18px;font-size:15px;margin:8px 0}
+  /* phases */
+  .phases{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  .phase{flex:1;min-width:230px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--surface)}
+  .phase .no{font-size:11.5px;font-weight:700;color:var(--accent)}
+  .phase b{display:block;font-size:14.5px;margin:2px 0 6px}
+  .phase .small{color:var(--ink2)}
+  .phase.now{border:2px solid var(--accent);background:var(--accent-bg)}
+  /* tables */
+  .tblwrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0 4px}
+  th{text-align:left;font-size:12px;color:var(--ink2);font-weight:600;
+    border-bottom:2px solid var(--line);padding:6px 10px;white-space:nowrap}
+  td{border-bottom:1px solid var(--line);padding:7px 10px;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .ok{color:#0a6e0a;font-weight:700} .ng{color:#a32e2e;font-weight:700} .hf{color:#8a5b00;font-weight:700}
+  /* funnel */
+  .funnel{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+  .fstep{border:1px solid var(--line);border-radius:10px;padding:10px 16px;background:var(--surface);text-align:center}
+  .fstep .n{font-size:22px;font-weight:700}
+  .fstep .l{font-size:12px;color:var(--ink2)}
+  .frate{color:var(--accent);font-weight:700;font-size:13px;text-align:center}
+  .tiles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+  .tile{flex:1;min-width:220px;border:1px solid var(--line);border-radius:10px;padding:13px 16px;background:var(--surface)}
+  .tile .n{font-size:24px;font-weight:700;line-height:1.3}
+  .tile .l{font-size:12.5px;color:var(--ink2)}
+  .lanes{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+  .lanecard{flex:1;min-width:280px;border-radius:12px;padding:14px 18px;border:2px solid}
+  .lane-b2b{border-color:var(--b2b);background:var(--b2b-bg)}
+  .lane-lab{border-color:var(--lab);background:var(--lab-bg)}
+  .lanecard h3{margin-top:0}
+  ul{padding-left:20px;margin-bottom:8px}
+  li{margin-bottom:6px}
+  .pipe{display:flex;gap:5px;align-items:stretch;flex-wrap:wrap;margin:12px 0 6px}
+  .fbox{flex:1;min-width:110px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--surface);text-align:center;font-size:12.5px}
+  .fbox b{display:block;font-size:13px}
+  .fbox.empty{border:2px dashed var(--bad);background:var(--bad-bg)}
+  .parrow{align-self:center;color:var(--ink3);font-size:16px}
+  .rolecard{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+  .rolecard h3{margin:0 0 6px}
+  footer{color:var(--ink3);font-size:12px;margin-top:8px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Ceed 現在地の共有</h1>
+<div class="sub">なぜ目標に届かなかったのか・4ヶ月で何がわかったのか・これからどう戦うか ｜ 2026-07-03 ｜ 社内（コアメンバー）向け・率直版</div>
+
+<!-- ① 道のり -->
+<section>
+  <h2>① これまでの道のり</h2>
+  <div class="phases">
+    <div class="phase"><span class="no">フェーズ1</span><b>そもそも成果が出せるのか、の壁</b>
+      <span class="small">AIでバズるコンテンツを作れるのか自体が不明だった時期。ここの検証に想定より時間がかかった</span></div>
+    <div class="phase"><span class="no">フェーズ2</span><b>Agentへの引き継ぎが難航</b>
+      <span class="small">人がやってきたことをAgentに任せようとしたが、期待する成果がなかなか出なかった時期</span></div>
+    <div class="phase now"><span class="no">フェーズ3・いま</span><b>裏側の基盤は完成、次はフロント</b>
+      <span class="small">作る→投稿するの自動化は日次200本規模で安定稼働。ここから「何を・どこで・どう売るか」を解きに行く</span></div>
+  </div>
+  <div class="tblwrap">
+  <table>
+    <tr><th>月</th><th class="num">新規アカウント</th><th class="num">コンテンツ数</th><th class="num">月間再生数</th><th class="num">収益化アカ</th></tr>
+    <tr><td>2月</td><td class="num">63</td><td class="num">712</td><td class="num">60万</td><td class="num">0</td></tr>
+    <tr><td>3月</td><td class="num">117</td><td class="num">3,230</td><td class="num">212万</td><td class="num">0</td></tr>
+    <tr><td>4月</td><td class="num">30</td><td class="num">1,664</td><td class="num">822万</td><td class="num">4</td></tr>
+    <tr><td>5月</td><td class="num">10（選別強化）</td><td class="num">477</td><td class="num">1,158万</td><td class="num">2（累計6）</td></tr>
+  </table>
+  </div>
+  <p class="small muted">4→5月で運用アカウントを197→41に整理。「数を打つ」から「選んで打つ」への転換点。</p>
+</section>
+
+<!-- ② なぜ届かなかったか -->
+<section>
+  <h2>② なぜ目標に届かなかったのか</h2>
+  <div class="big"><b>結論: ファネルの数値は悪くなかった。届かなかったのは、今Agentに任せられている勝ち方が「安いユーザーを集めて、安い商材を買ってもらう」の1種類しかなかったから。</b><br>
+  <span class="small">この勝ち方だと、どれだけ上手く回しても1アカウントあたりの売上は月2,000〜3,000円の桁にしかならない。目標が置いていたアカ単価は月5〜6万円。<b>実行の失敗ではなく、単価の桁が勝ち方そのものによって決まっていた</b>——ここが未達の構造。</span></div>
+
+  <h3>証拠1: ファネル自体はちゃんと機能・成長していた</h3>
+  <div class="tblwrap">
+  <table>
+    <tr><th>ファネルの段</th><th>5月実績</th><th>評価</th></tr>
+    <tr><td>1投稿あたり再生数</td><td class="num">24,277（目標比 187%）</td><td class="ok">超過達成</td></tr>
+    <tr><td>プロフィール訪問</td><td class="num">40万（目標比 263%・前月5.5倍）</td><td class="ok">超過達成</td></tr>
+    <tr><td>リンククリック</td><td class="num">5,800（前月2.7倍）</td><td class="ok">成長</td></tr>
+    <tr><td>購入（CV）</td><td class="num">37件（前月7.4倍）</td><td class="ok">成長</td></tr>
+  </table>
+  </div>
+  <p class="small muted">集めて、興味を持たせて、クリックさせて、買わせる——という流れは各段で機能し、伸びてもいた。実行チームの仕事は出ていた。</p>
+
+  <h3>証拠2: ただし「この勝ち方の売上の桁」が目標と合っていなかった</h3>
+  <div class="tblwrap">
+  <table>
+    <tr><th></th><th class="num">目標の前提</th><th class="num">実測</th></tr>
+    <tr><td>収益化アカ1つあたりの月売上</td><td class="num">5〜6万円</td><td class="num"><b>約2,300円</b></td></tr>
+  </table>
+  </div>
+  <p>この差はファネルを磨いても埋まらない。<b>アカ単価は「どの土俵で戦うか（商材の値段帯 × 集めるユーザー層 × 売り方）」で決まる定数</b>で、今Agentに引き継ぎ済みの能力はそのうち「低単価ユーザー × 安い商材 × アフィ直リンク」という1つの土俵の勝ち方だけだった。1つの土俵の上限まではちゃんと到達した——その上限が目標より低かった。</p>
+
+  <h3>だから次にやること</h3>
+  <p><b>単価の桁を変える他の変数を当てに行く</b>——プラットフォームを変える、高単価ユーザーの集め方を作る、売り方を変える（クライアント送客）。ここはまだ誰も解いていない領域なので、<b>まず人間が当てに行く。そのための増員</b>。そして当たった勝ち方は、今の土俵でやってきたのと同じように<b>Agentに引き継いで量産に乗せる</b>。「人間が変数を当てる → Agentに任せて桁を出す」——このサイクル自体が、これからのCeedの基本動作になる。</p>
+</section>
+
+<!-- ③ 打率 -->
+<section>
+  <h2>③ 4ヶ月で実測できた「打率」— これが一番の資産</h2>
+  <p class="small muted">220回の実験は無駄ではなく、「何回試せば勝ちパターンが1つ生まれるか」という自社の物理定数を実測した。</p>
+  <div class="funnel">
+    <div class="fstep"><div class="n">220</div><div class="l">アカウント実験<br>（2〜5月）</div></div>
+    <div class="frate">→ 16% →</div>
+    <div class="fstep"><div class="n">約36</div><div class="l">「型」になった<br>（Playbook化）</div></div>
+    <div class="frate">→ 17〜22% →</div>
+    <div class="fstep"><div class="n">6〜8</div><div class="l">勝ちパターン<br>（収益化 or 大当たり）</div></div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><div class="n">30〜37回</div><div class="l"><b>数打ち方式</b>だと、勝ち1つに必要なアカウント実験の数（実測 220÷6）</div></div>
+    <div class="tile"><div class="n">4.5〜6本</div><div class="l"><b>型の仮説から入る方式</b>（人間が当たりをつけてから試す）だと、勝ち1つに必要な仮説の数。<b>数打ちの2〜3.5倍効率</b></div></div>
+    <div class="tile"><div class="n">54%</div><div class="l">当たりの偏り: 収益化6アカだけで全体再生数の54%を稼ぐ。<b>少数の大当たりが全体を運ぶ</b>ゲーム</div></div>
+  </div>
+  <p class="small muted">注意: この打率は「バズったか」基準での実測。「売れたか」基準の打率は購入データが未接続のため測れていない——接続後に測り直す。</p>
+</section>
+
+<!-- ④ 見取り図 -->
+<section>
+  <h2>④ これからの見取り図</h2>
+
+  <h3>戦う「土俵」は5つの選択の組み合わせで決まる</h3>
+  <p class="small">何を売るか（商材の値段帯）× どんな形式か（ショート動画/静止画/長尺/ライブ）× どこで（IG/TikTok/YouTube/X）× 広告を使うか × どう売るか（アフィ直リンク/自社サイト/クライアント送客/PR）。今まで戦ってきたのは「<b>安い商材 × ショート動画 × Instagram × 広告なし × アフィ直リンク</b>」という<b>1つの土俵だけ</b>。目標未達の一因はこの土俵自体の天井。次の四半期はここに3つの土俵を足しに行く:</p>
+  <ul>
+    <li><b>優先1: TikTok / YouTube に横展開</b> — 今の勝ち型をそのまま持ち込む。準備はほぼ完了（審査済み、鍵の設定だけ）</li>
+    <li><b>優先2: クライアント送客（B2B）</b> — 同じエンジンで、売上の受け皿を持つ企業に送客する。初号案件で検証中</li>
+    <li><b>優先3: 高い商材 × ファンとの関係づくり</b> — 高い商材は「1動画で即買い」されない。ストーリーズ・DM・コメントでの関係づくりが必要で、ここは<b>まだ何も装備がない</b>。増員した人がここを人力で解く</li>
+  </ul>
+
+  <h3>Agentの仕事の流れと、装備の現状</h3>
+  <div class="pipe">
+    <div class="fbox"><b>探す</b>ネタ発掘 ◎</div>
+    <div class="parrow">→</div>
+    <div class="fbox"><b>企画する</b>仮説→選定 ◎</div>
+    <div class="parrow">→</div>
+    <div class="fbox"><b>作る</b>ショート動画 ◎</div>
+    <div class="parrow">→</div>
+    <div class="fbox"><b>届ける</b>IG自動投稿 ○</div>
+    <div class="parrow">→</div>
+    <div class="fbox empty"><b>ファンと関係を作る</b>ほぼ空</div>
+    <div class="parrow">→</div>
+    <div class="fbox empty"><b>売上につなげる</b>薄い</div>
+  </div>
+  <p class="small">＋横串の「<b>学ぶ</b>」（試した結果を次に活かす仕組み）が、量産システム側で未接続 — 今は人間が手で回している。◎○の前半は厚く、後半（ファン関係・売上）に向かって装備が痩せる。<b>売上に近い場所ほどツマミが無い</b>、が現状の正確な姿。</p>
+
+  <h3>売上とラボの2レーン体制</h3>
+  <div class="lanes">
+    <div class="lanecard lane-b2b"><h3>B2B = 売上の主戦場</h3>
+      <p class="small">商談数→受注→月額。ここは人間の営業レバーで管理でき、未達なら「商談が足りなかったのか、決まらなかったのか」に必ず分解できる。</p></div>
+    <div class="lanecard lane-lab"><h3>2C = 実験場（ラボ）</h3>
+      <p class="small">売上目標は外す。役割は「勝ちパターンを生み、Agentに引き継ぎ、B2Bのデモ材料を作る」こと。測るのは実験の数と、引き継ぎまで到達した勝ちパターンの数。</p></div>
+  </div>
+</section>
+
+<!-- ⑤ 運用の変更点 -->
+<section>
+  <h2>⑤ 運用の変更点（4つだけ）</h2>
+  <ul>
+    <li><b>月の約束は「実験の本数」に変わる</b> — 「CVRを上げます」のような、直接動かせない数字では約束しない。約束するのは自分で回せるもの（実験を何本打つか）だけ</li>
+    <li><b>試したら、記録してから次へ</b> — 何を変えて何が起きたかを残さずに次を試さない。記録の無い実験は、後から誰も再現できない使い捨てになる</li>
+    <li><b>勝ちパターンは四半期単位で数える</b> — 当たりは狙って月次で出せるものではない（実測: 月1〜1.5本のペース）。焦って月次で追わない</li>
+    <li><b>「Agentへの引き継ぎ完了」の基準が変わる</b> — 「うまくいった」ではなく「他の人・Agentが同じことを再現できる形（数値・選択肢）に書き下せた」時点で完了と呼ぶ</li>
+  </ul>
+</section>
+
+<!-- ⑥ 自分は何が変わるか -->
+<section>
+  <h2>⑥ それぞれ何が変わるか</h2>
+  <div class="rolecard"><h3>制作・運用系</h3>
+    <p class="small">実験（新しい型・フック・誘導の試み）は必ず「何を変えたか＋結果」をセットで記録する形式に。手動で回している判断ログは、そのままAgentへの引き継ぎ素材になるので今後さらに重要になる。</p></div>
+  <div class="rolecard"><h3>開発系</h3>
+    <p class="small">7月の柱は3つ: TikTok/YouTubeの鍵設定と実投稿検証 ／ 実験記録の週次集計の仕組み ／ ストーリーズ・DM・コメント機能がAPI的に可能かの確認。学習の自動接続（どのシステムに配線するか）は7月中に方針を決める。</p></div>
+  <div class="rolecard"><h3>採用（新規）</h3>
+    <p class="small"><b>2名の増員を開始</b>。張り先は「高い商材 × ファンとの関係づくり」の人力検証。求める要件は、上位の実務力に加えて<b>言語化できること</b> — 自分の判断を他人が再現できる形に書ける人。感覚で勝てるが説明できない人は、引き継げないので採らない。</p></div>
+  <div class="big"><b>全員共通の変更は1つだけ: 「記録してから、次を試す」。</b><br>
+  <span class="small">この4ヶ月の最大の学びは、勝ち負けそのものより「何を試したかが残っていれば資産、残っていなければ消費」だったこと。</span></div>
+</section>
+
+<footer>2026-07-03 ｜ 社内コアメンバー向け ｜ 数値出典: KPIシート実績（2〜5月）・実験→勝ちパターン変換率分析・レバー台帳v2（git照合）</footer>
+
+</div>
+</body>
+</html>
